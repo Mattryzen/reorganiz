@@ -422,6 +422,14 @@ const Store = (function(){
     return g;
   }
 
+  function setGradeRank(id, rank, rankTotal){
+    const g = getGrade(id);
+    if(!g) return;
+    g.rank = rank;
+    g.rankTotal = rankTotal;
+    persist();
+  }
+
   function deleteGrade(id){
     const g = getGrade(id);
     // Une note venue de Tomuss qu'on supprime ne doit pas revenir à chaque synchronisation.
@@ -622,7 +630,7 @@ const Store = (function(){
     getSubjects, getSubject, addSubject, updateSubject, deleteSubject,
     getHomework, getHomeworkItem, addHomework, updateHomework, toggleHomeworkDone,
     deleteHomework, isHomeworkActive, clearDoneHomework,
-    getGrades, getGrade, gradesForSubject, gradeCountsForUe, gradeHasNoEffectiveUe, addGrade, updateGrade, deleteGrade,
+    getGrades, getGrade, gradesForSubject, gradeCountsForUe, gradeHasNoEffectiveUe, addGrade, updateGrade, deleteGrade, setGradeRank,
     subjectAverage, overallAverage, ueAverage, applyButPreset, resetSchoolData,
     getTomuss, setTomussSettings, markTomussSynced, getTomussSubjectId, setTomussSubjectId,
     findGradeByTomussKey, isTomussDismissed, countTomussDismissed, clearTomussDismissed, applyTomussImport,

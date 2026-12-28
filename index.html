@@ -191,6 +191,7 @@
       <div class="subtabs" id="scolaireSubtabs">
         <button class="subtab-btn is-active" data-subview="devoirs" type="button">Devoirs</button>
         <button class="subtab-btn" data-subview="notes" type="button">Notes</button>
+        <button class="subtab-btn" data-subview="classement" type="button">Classement</button>
         <button class="subtab-btn" data-subview="tomuss" type="button">Tomuss</button>
         <button class="subtab-btn" data-subview="parametres" type="button">Paramètres</button>
       </div>
@@ -231,6 +232,29 @@
 
         <div id="subjectGradesList"></div>
         <p class="empty-state hidden" id="notesEmptyState">Ajoute une matière dans Paramètres pour commencer.</p>
+      </div>
+
+      <!-- SOUS-VUE : CLASSEMENT -->
+      <div class="subview" id="subview-classement">
+        <div class="subtabs" id="rankSemTabs">
+          <button class="semester-btn" data-rsem="0" type="button">Année</button>
+          <button class="semester-btn" data-rsem="1" type="button">Semestre 1</button>
+          <button class="semester-btn" data-rsem="2" type="button">Semestre 2</button>
+        </div>
+        <div class="rank-chips" id="rankSubjectChips"></div>
+        <p class="tomuss-hint" id="rankCoverage"></p>
+        <p class="empty-state hidden" id="rankEmpty">Indique ton rang sous une note, dans l'onglet Notes, pour voir ton classement.</p>
+        <div id="rankContent">
+          <div class="stats-grid" id="rankStats"></div>
+          <div class="chart-card">
+            <div class="chart-card-head"><h3>Évolution du classement</h3></div>
+            <div class="chart-canvas-wrap"><canvas id="rankChart" aria-label="Graphique de l'évolution du classement" role="img"></canvas></div>
+          </div>
+          <div class="missed-card">
+            <h3>Classement par matière</h3>
+            <div id="rankSubjects"></div>
+          </div>
+        </div>
       </div>
 
       <!-- SOUS-VUE : TOMUSS (synchronisation des notes via le flux RSS) -->
@@ -558,6 +582,7 @@
 <script src="js/tomuss.js"></script>
 <script src="js/charts.js"></script>
 <script src="js/ui.js"></script>
+<script src="js/ranking.js"></script>
 <script src="js/app.js"></script>
 </body>
 </html>

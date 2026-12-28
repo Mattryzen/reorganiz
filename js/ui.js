@@ -381,6 +381,7 @@ const UI = (function(){
                   <p class="grade-row-title">${escapeHtml(g.title || 'Note')}</p>
                   <p class="grade-row-meta">${formatDateShort(g.date)}${coeffLabel}${sourceLabel}</p>
                   ${ueTags}
+                  ${typeof Ranking !== 'undefined' ? Ranking.fields(g) : ''}
                 </div>
                 <div class="grade-row-value-wrap">
                   <div class="grade-row-value">${g.value}/${g.maxPoints}</div>
@@ -585,6 +586,7 @@ const UI = (function(){
     renderScolaireNotes();
     renderScolaireTomuss();
     renderScolaireParametres();
+    if(typeof Ranking !== 'undefined') Ranking.render();
   }
 
   /* ---------- Composants partagés (modales) ---------- */
@@ -672,7 +674,7 @@ const UI = (function(){
   }
 
   return {
-    escapeHtml, updateTopbar, showToast,
+    escapeHtml, formatDateShort, updateTopbar, showToast,
     renderToday, renderTodoView, renderDashboard, renderTasksView, showProfilePrompt,
     renderScolaireView, renderScolaireDevoirs, renderScolaireNotes, setNotesSemester, renderScolaireParametres,
     renderScolaireTomuss, renderTomussReview, refreshTomussSelection,
